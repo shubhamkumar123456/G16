@@ -51,7 +51,7 @@ const Home = () => {
 
   return (
     <div>
-      <h1>This is Expense App</h1>
+      <h1>Expense Tracker App</h1>
 
         <form action="">
             <input ref={x} placeholder='enter expense name' type="text" />
