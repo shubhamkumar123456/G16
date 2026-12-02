@@ -1,5 +1,5 @@
 // rafce
-import React, { useRef, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 
 const Home = () => {
 
@@ -16,6 +16,14 @@ const Home = () => {
       {id:5 , expenseName:"movies", price:1000, date:"21-08-26"},
     ]);
 
+
+    let total =useMemo(()=>{
+        let sum = 0;
+        for(let i=0; i<arr.length; i++){
+          sum = sum + arr[i].price;
+        }
+        return sum
+    }, [arr.length])
 
     // let arr = [
     //   {id:1 , expenseName:"zoo", price:300, date:"24-08-26"},
@@ -59,7 +67,7 @@ const Home = () => {
             <input ref={z} type="date" />
             <button onClick={handleAddExpense}>Add Expense</button>
         </form>
-      <table border={1} style={{margin:"30px auto"}}>
+      <table id='table1' border={1} style={{margin:"30px auto"}}>
         <thead>
           <tr>
               <th>Sno</th>
@@ -83,6 +91,8 @@ const Home = () => {
            }
         </tbody>
       </table>
+
+      <h3>Total = {total}</h3>
 
     </div>
   )
