@@ -62,9 +62,10 @@ const Home = () => {
       <h1>Expense Tracker App</h1>
 
         <form action="">
-            <input ref={x} placeholder='enter expense name' type="text" />
-            <input ref={y} placeholder='enter price' type="number" />
-            <input ref={z} type="date" />
+            <input id='expenseInput' ref={x} placeholder='enter expense name' type="text" />
+            <input id='priceInput' ref={y} placeholder='enter price' type="number" />
+            <input id='dateInput' ref={z} type="date" />
+            
             <button onClick={handleAddExpense}>Add Expense</button>
         </form>
       <table id='table1' border={1} style={{margin:"30px auto"}}>
